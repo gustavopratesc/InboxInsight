@@ -195,13 +195,25 @@ def analyze_email_with_ai(email_text: str) -> str:
     print(email_text_processed)
 
     response = client.chat.completions.create(
-        model="llama-3.1-8b-instant",
+        model="openai/gpt-oss-20b",
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": email_text_processed}
         ],
-        temperature=0.2
+        temperature=0.2,
+        reasoning_effort="low",
+        max_completion_tokens=2048,
+        response_format={"type": "json_object"}
     )
+
+    # response = client.chat.completions.create(
+    #     model="llama-3.1-8b-instant",
+    #     messages=[
+    #         {"role": "system", "content": SYSTEM_PROMPT},
+    #         {"role": "user", "content": email_text_processed}
+    #     ],
+    #     temperature=0.2
+    # )
 
     result = response.choices[0].message.content
     print("\n=== RESPOSTA DA IA ===")
